@@ -2,6 +2,10 @@
 
 # RecruitFlow — إدارة التوظيف
 
+
+![مخطط آلية عمل RecruitFlow](docs/portfolio-cover.svg)
+
+
 **الحلول الرقمية 9 | حلول برمجية قابلة للاستكشاف**
 
 [النسخة الإنجليزية](README.md) · [تحميل الشفرة المصدرية](https://github.com/shakaleita/recruitflow/archive/refs/heads/main.zip) · [نتائج الاختبارات](https://github.com/shakaleita/recruitflow/actions)
