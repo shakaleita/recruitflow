@@ -1,5 +1,11 @@
 # RecruitFlow
 
+<!-- DS9-discovery -->
+**Applicant tracking system (ATS) — source code and local demo.**
+
+Recruitment software demo, vacancies, candidates and hiring pipeline. Explore the documented setup, workflow and scope before adapting it; local portfolio MVP, not a hosted production service.
+<!-- /DS9-discovery -->
+
 <!-- DS9-visitor-intro -->
 **From applicant to hiring decision, with a visible pipeline.**
 
