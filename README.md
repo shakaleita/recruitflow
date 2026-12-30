@@ -1,5 +1,7 @@
 # RecruitFlow
 
+[العربية](README.ar.md) · English edition
+
 <!-- DS9-discovery -->
 **Applicant tracking system (ATS) — source code and local demo.**
 
