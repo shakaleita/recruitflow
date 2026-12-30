@@ -1,5 +1,16 @@
 # RecruitFlow
 
+<!-- DS9-visitor-intro -->
+**From applicant to hiring decision, with a visible pipeline.**
+
+Create a job opening and move synthetic applicants through recruitment stages. Inspect the records behind the interface.
+
+[Explore the demo instructions](#local-development) · [Source ZIP](https://github.com/shakaleita/recruitflow/archive/refs/heads/main.zip) · [DS9 engineering portfolio](https://github.com/shakaleita)
+
+**Start with synthetic data on your own machine.** Read the setup and security limitations below before running or adapting the software. If the project is useful, star the repository and share a reproducible suggestion for improvement.
+<!-- /DS9-visitor-intro -->
+
+
 **Recruiting / Applicant Tracking** · Node.js · Express · SQLite · Portfolio case study
 
 > Track job openings, applicants and recruitment pipeline stages.
