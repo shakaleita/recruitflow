@@ -102,3 +102,21 @@ test('candidate email uniqueness is case-insensitive per job',async t=>{
  const [,all]=await json(base,'/api/candidates');
  assert.equal(all.length,2);
 });
+
+
+test('atomic batch state changes reject stale records and preserve history',async t=>{
+ const {child,dir,base}=await start();
+ t.after(()=>{child.kill();rmSync(dir,{recursive:true,force:true})});
+ assert.equal((await json(base,'/api/jobs','POST',{title:'Synthetic role'}))[0],200);
+ const [s,a]=await json(base,'/api/candidates','POST',{"name":"QA candidate","email":"qa1@example.invalid","job_id":1});
+ const [s2,b]=await json(base,'/api/candidates','POST',{"name":"QA candidate","email":"qa2@example.invalid","job_id":1});
+ assert.equal(s,200);assert.equal(s2,200);
+ const changes=[{id:a.lastInsertRowid,expected:'applied',next:'screening'},{id:b.lastInsertRowid,expected:'interview',next:'screening'}];
+ assert.equal((await json(base,'/api/candidates/batch-stage','POST',{changes}))[0],409);
+ assert.equal((await json(base,'/api/candidates/'+a.lastInsertRowid+'/history'))[1].length,0);
+ changes[1].expected='applied';
+ assert.deepEqual(await json(base,'/api/candidates/batch-stage','POST',{changes}),[200,{processed:2,changed:2}]);
+ assert.equal((await json(base,'/api/candidates/'+a.lastInsertRowid+'/history'))[1].length,1);
+ assert.equal((await json(base,'/api/candidates/batch-stage','POST',{changes}))[0],409);
+ assert.equal((await json(base,'/api/candidates/batch-stage','POST',{changes:[changes[0],changes[0]]}))[0],400);
+});
